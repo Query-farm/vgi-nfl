@@ -28,7 +28,13 @@ from vgi_nfl.meta import meta_class
 SOURCE = "nflverse-data (CC-BY 4.0)"
 _SEASON_DOC = "Season year (the year the season starts). NULL selects the most recent season."
 _WEEK_DOC = "Optional week filter."
-_TEAM_DOC = "Optional nflverse team abbreviation filter, for example KC, LA, or WAS (case-insensitive)."
+_TEAM_DOC = (
+    "Optional nflverse team abbreviation (case-insensitive), such as KC, LA or WAS. "
+    "Discover distinct team values in the same dataset with this filter omitted. The "
+    "teams table uses current ESPN codes LAR/WSH; nflverse uses LA/WAS and may retain "
+    "historical codes such as OAK, SD and STL. No universal alias normalization is "
+    "applied."
+)
 
 
 def _season(default_doc: str = _SEASON_DOC, *, ge: int = 1999) -> Arg:

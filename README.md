@@ -86,3 +86,27 @@ make check   # everything CI runs: lint, unit tests, SQL tests, metadata lint
 MIT, see [LICENSE](LICENSE). Written by [Query.Farm](https://query.farm).
 
 Copyright 2026 Query Farm LLC - https://query.farm
+
+### Discover team codes
+
+```sql
+SELECT team_abbreviation, team_name FROM nfl.main.teams ORDER BY team_abbreviation;
+```
+
+The `teams` table describes current ESPN franchises. ESPN functions accept its
+`team_abbreviation` values, ignoring case, plus these aliases:
+
+| Input | ESPN code |
+| --- | --- |
+| LA, STL | LAR |
+| WAS | WSH |
+| OAK | LV |
+| SD | LAC |
+
+Those aliases resolve to current franchises; they do not select a historical
+season. NFLverse functions use their dataset's codes, including LA/WAS instead
+of ESPN's LAR/WSH. To discover them, omit the optional team filter for the selected
+season and query distinct values of that dataset's team column. Historical codes
+can vary by dataset and year. The worker normalizes specific source aliases in
+snap counts and Next Gen Stats, but does not apply ESPN's alias map to every
+NFLverse filter.

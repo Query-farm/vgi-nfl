@@ -45,7 +45,11 @@ _TEAM = Arg(
     0,
     arrow_type=pa.string(),
     pattern=_TEAM_PATTERN,
-    doc="Team abbreviation such as KC, PHI, or WSH (nflverse LA and WAS are accepted).",
+    doc=(
+        "ESPN code from nfl.main.teams.team_abbreviation (case-insensitive). Aliases: LA/STL "
+        "to LAR, WAS to WSH, OAK to LV, SD to LAC; historical aliases resolve to current "
+        "franchises."
+    ),
 )
 _GAME_ID = Arg(
     0,
